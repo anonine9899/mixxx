@@ -17,6 +17,7 @@
 
 class AnalysisFeature;
 class AutoDJFeature;
+class ArtistsFeature;
 class BrowseFeature;
 class ControlObject;
 class CrateFeature;
@@ -198,6 +199,7 @@ class Library: public QObject {
     const static QString m_sTrackViewName;
     WLibrary* m_pLibraryWidget;
     parented_ptr<MixxxLibraryFeature> m_pMixxxLibraryFeature;
+    parented_ptr<ArtistsFeature> m_pArtistsFeature;
     parented_ptr<AutoDJFeature> m_pAutoDJFeature;
     parented_ptr<PlaylistFeature> m_pPlaylistFeature;
     parented_ptr<CrateFeature> m_pCrateFeature;

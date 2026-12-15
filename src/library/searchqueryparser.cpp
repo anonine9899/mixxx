@@ -82,6 +82,7 @@ SearchQueryParser::SearchQueryParser(TrackCollection* pTrackCollection, QStringL
                   << "cm" << "comment"
                   << "lo" << "location"
                   << "dir" << "directory"
+                  << "track_artist"
                   << "c" << "crate"
                   << "type";
     m_numericFilters << "tr" << "track"
@@ -102,6 +103,8 @@ SearchQueryParser::SearchQueryParser(TrackCollection* pTrackCollection, QStringL
     m_fieldToSqlColumns["artist"] << "artist" << "album_artist";
     m_fieldToSqlColumns["aa"] << "album_artist";
     m_fieldToSqlColumns["album_artist"] << "album_artist";
+    m_fieldToSqlColumns["track_artist"] << "artist_only";
+    m_fieldToSqlColumns["artist_only"] << "artist";
     m_fieldToSqlColumns["al"] << "album";
     m_fieldToSqlColumns["album"] << "album";
     m_fieldToSqlColumns["t"] << "title";

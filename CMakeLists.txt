@@ -1472,6 +1472,7 @@ add_library(
   src/library/analysis/analysisfeature.cpp
   src/library/analysis/analysislibrarytablemodel.cpp
   src/library/analysis/dlganalysis.cpp
+  src/library/artistsfeature.cpp
   src/library/analysis/dlganalysis.ui
   src/library/autodj/autodjfeature.cpp
   src/library/autodj/autodjprocessor.cpp

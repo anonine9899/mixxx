@@ -7,6 +7,7 @@
 #include "control/controlobject.h"
 #include "controllers/keyboard/keyboardeventfilter.h"
 #include "library/analysis/analysisfeature.h"
+#include "library/artistsfeature.h"
 #include "library/autodj/autodjfeature.h"
 #include "library/banshee/bansheefeature.h"
 #include "library/browse/browsefeature.h"
@@ -97,6 +98,9 @@ Library::Library(
             &Library::exportLibrary,
             Qt::DirectConnection /* signal-to-signal */);
 #endif
+
+    m_pArtistsFeature = make_parented<ArtistsFeature>(this, m_pConfig);
+    addFeature(m_pArtistsFeature);
 
     m_pAutoDJFeature = make_parented<AutoDJFeature>(this, m_pConfig, pPlayerManager);
     addFeature(m_pAutoDJFeature);

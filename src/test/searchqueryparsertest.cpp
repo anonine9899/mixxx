@@ -212,6 +212,23 @@ TEST_F(SearchQueryParserTest, TextFilterEquals) {
             qPrintable(pQuery->toSql()));
 }
 
+TEST_F(SearchQueryParserTest, TrackArtistFilter) {
+    auto pQuery(m_parser.parseQuery(
+            "track_artist:=\"Song Artist\"", QString()));
+
+    TrackPointer pTrack(Track::newTemporary());
+    pTrack->setArtist("Song Artist");
+    pTrack->setAlbumArtist("Album Artist");
+    EXPECT_TRUE(pQuery->match(pTrack));
+
+    pTrack->setArtist("Different Artist");
+    EXPECT_FALSE(pQuery->match(pTrack));
+
+    EXPECT_STREQ(
+            qPrintable(QString("artist IS NOT NULL AND artist LIKE 'song artist'")),
+            qPrintable(pQuery->toSql()));
+}
+
 TEST_F(SearchQueryParserTest, TextFilterEmpty) {
     m_parser.setSearchColumns({"artist", "album"});
     // An empty argument should pass everything.
